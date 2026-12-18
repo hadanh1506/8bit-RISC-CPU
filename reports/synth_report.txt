@@ -1,0 +1,2701 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `
+read_verilog src/alu.v src/regfile.v src/data_ram.v src/prog_rom.v src/risc8_core.v src/uart_tx.v src/uart_rx.v src/risc8_uart_top.v
+hierarchy -check -top risc8_uart_top
+synth -top risc8_uart_top
+check
+stat
+write_verilog -noattr build/risc8_uart_top_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: src/alu.v
+Parsing Verilog input from `src/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: src/regfile.v
+Parsing Verilog input from `src/regfile.v' to AST representation.
+Generating RTLIL representation for module `\regfile'.
+Warning: Replacing memory \registers with list of registers. See src/regfile.v:43
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: src/data_ram.v
+Parsing Verilog input from `src/data_ram.v' to AST representation.
+Generating RTLIL representation for module `\data_ram'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: src/prog_rom.v
+Parsing Verilog input from `src/prog_rom.v' to AST representation.
+Generating RTLIL representation for module `\prog_rom'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: src/risc8_core.v
+Parsing Verilog input from `src/risc8_core.v' to AST representation.
+Generating RTLIL representation for module `\risc8_core'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: src/uart_tx.v
+Parsing Verilog input from `src/uart_tx.v' to AST representation.
+Generating RTLIL representation for module `\uart_tx'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: src/uart_rx.v
+Parsing Verilog input from `src/uart_rx.v' to AST representation.
+Generating RTLIL representation for module `\uart_rx'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: src/risc8_uart_top.v
+Parsing Verilog input from `src/risc8_uart_top.v' to AST representation.
+Generating RTLIL representation for module `\risc8_uart_top'.
+Successfully finished Verilog frontend.
+
+9. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1. Analyzing design hierarchy..
+Top module:  \risc8_uart_top
+Used module:     \risc8_core
+Used module:         \alu
+Used module:         \regfile
+Used module:     \uart_rx
+Used module:     \uart_tx
+Used module:     \prog_rom
+Used module:     \data_ram
+Parameter \CLKS_PER_BIT = 1736
+
+9.2. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_rx'.
+Parameter \CLKS_PER_BIT = 1736
+Generating RTLIL representation for module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Parameter \CLKS_PER_BIT = 1736
+
+9.3. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_tx'.
+Parameter \CLKS_PER_BIT = 1736
+Generating RTLIL representation for module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+
+9.4. Analyzing design hierarchy..
+Top module:  \risc8_uart_top
+Used module:     \risc8_core
+Used module:         \alu
+Used module:         \regfile
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Used module:     \prog_rom
+Used module:     \data_ram
+
+9.5. Analyzing design hierarchy..
+Top module:  \risc8_uart_top
+Used module:     \risc8_core
+Used module:         \alu
+Used module:         \regfile
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Used module:     \prog_rom
+Used module:     \data_ram
+Removing unused module `\uart_rx'.
+Removing unused module `\uart_tx'.
+Removed 2 unused modules.
+
+10. Executing SYNTH pass.
+
+10.1. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1.1. Analyzing design hierarchy..
+Top module:  \risc8_uart_top
+Used module:     \risc8_core
+Used module:         \alu
+Used module:         \regfile
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Used module:     \prog_rom
+Used module:     \data_ram
+
+10.1.2. Analyzing design hierarchy..
+Top module:  \risc8_uart_top
+Used module:     \risc8_core
+Used module:         \alu
+Used module:         \regfile
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Used module:     \prog_rom
+Used module:     \data_ram
+Removed 0 unused modules.
+
+10.2. Executing PROC pass (convert processes to netlists).
+
+10.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$src/risc8_uart_top.v:95$109 in module risc8_uart_top.
+Marked 2 switch rules as full_case in process $proc$src/risc8_uart_top.v:78$105 in module risc8_uart_top.
+Marked 6 switch rules as full_case in process $proc$src/uart_tx.v:57$125 in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Marked 7 switch rules as full_case in process $proc$src/uart_rx.v:61$115 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Marked 1 switch rules as full_case in process $proc$src/uart_rx.v:51$113 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Marked 3 switch rules as full_case in process $proc$src/risc8_core.v:145$74 in module risc8_core.
+Marked 1 switch rules as full_case in process $proc$src/prog_rom.v:8$43 in module prog_rom.
+Marked 1 switch rules as full_case in process $proc$src/data_ram.v:40$35 in module data_ram.
+Removed 1 dead cases from process $proc$src/regfile.v:0$31 in module regfile.
+Marked 1 switch rules as full_case in process $proc$src/regfile.v:0$31 in module regfile.
+Removed 1 dead cases from process $proc$src/regfile.v:0$28 in module regfile.
+Marked 1 switch rules as full_case in process $proc$src/regfile.v:0$28 in module regfile.
+Marked 3 switch rules as full_case in process $proc$src/regfile.v:40$14 in module regfile.
+Marked 1 switch rules as full_case in process $proc$src/alu.v:10$1 in module alu.
+Removed a total of 2 dead cases.
+
+10.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 11 assignments to connections.
+
+10.2.4. Executing PROC_INIT pass (extract init attributes).
+
+10.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\risc8_uart_top.$proc$src/risc8_uart_top.v:78$105'.
+Found async reset \rst_n in `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_tx.v:57$125'.
+Found async reset \rst_n in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:61$115'.
+Found async reset \rst_n in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:51$113'.
+Found async reset \rst_n in `\risc8_core.$proc$src/risc8_core.v:145$74'.
+Found async reset \rst_n in `\regfile.$proc$src/regfile.v:40$14'.
+
+10.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~27 debug messages>
+
+10.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\risc8_uart_top.$proc$src/risc8_uart_top.v:95$109'.
+     1/2: $2\read_data[7:0]
+     2/2: $1\read_data[7:0]
+Creating decoders for process `\risc8_uart_top.$proc$src/risc8_uart_top.v:78$105'.
+     1/2: $0\rx_pending[0:0]
+     2/2: $0\rx_buf[7:0]
+Creating decoders for process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_tx.v:57$125'.
+     1/5: $0\clk_cnt[15:0]
+     2/5: $0\tx[0:0]
+     3/5: $0\shreg[7:0]
+     4/5: $0\bit_idx[2:0]
+     5/5: $0\state[1:0]
+Creating decoders for process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:61$115'.
+     1/6: $0\valid[0:0]
+     2/6: $0\shift_reg[7:0]
+     3/6: $0\bit_idx[2:0]
+     4/6: $0\clk_cnt[15:0]
+     5/6: $0\data[7:0]
+     6/6: $0\state[1:0]
+Creating decoders for process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:51$113'.
+     1/2: $0\rx_sync2[0:0]
+     2/2: $0\rx_sync1[0:0]
+Creating decoders for process `\risc8_core.$proc$src/risc8_core.v:145$74'.
+     1/5: $0\state[1:0]
+     2/5: $0\opb[7:0]
+     3/5: $0\opa[7:0]
+     4/5: $0\ir[15:0]
+     5/5: $0\pc[7:0]
+Creating decoders for process `\prog_rom.$proc$src/prog_rom.v:8$43'.
+     1/1: $1\instr[15:0]
+Creating decoders for process `\data_ram.$proc$src/data_ram.v:40$35'.
+     1/3: $1$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$41
+     2/3: $1$memwr$\mem$src/data_ram.v:42$34_DATA[7:0]$40
+     3/3: $1$memwr$\mem$src/data_ram.v:42$34_ADDR[3:0]$39
+Creating decoders for process `\regfile.$proc$src/regfile.v:0$31'.
+     1/1: $1$mem2reg_rd$\registers$src/regfile.v:51$13_DATA[7:0]$33
+Creating decoders for process `\regfile.$proc$src/regfile.v:0$28'.
+     1/1: $1$mem2reg_rd$\registers$src/regfile.v:50$12_DATA[7:0]$30
+Creating decoders for process `\regfile.$proc$src/regfile.v:40$14'.
+     1/13: $2$mem2reg_wr$\registers$src/regfile.v:46$11_ADDR[2:0]$22
+     2/13: $2$mem2reg_wr$\registers$src/regfile.v:46$11_DATA[7:0]$23
+     3/13: $1$mem2reg_wr$\registers$src/regfile.v:46$11_DATA[7:0]$19
+     4/13: $1$mem2reg_wr$\registers$src/regfile.v:46$11_ADDR[2:0]$18
+     5/13: $1\i[31:0]
+     6/13: $0\registers[7][7:0]
+     7/13: $0\registers[6][7:0]
+     8/13: $0\registers[5][7:0]
+     9/13: $0\registers[4][7:0]
+    10/13: $0\registers[3][7:0]
+    11/13: $0\registers[2][7:0]
+    12/13: $0\registers[1][7:0]
+    13/13: $0\registers[0][7:0]
+Creating decoders for process `\alu.$proc$src/alu.v:10$1'.
+     1/1: $1\y[7:0]
+
+10.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\risc8_uart_top.\read_data' from process `\risc8_uart_top.$proc$src/risc8_uart_top.v:95$109'.
+No latch inferred for signal `\prog_rom.\instr' from process `\prog_rom.$proc$src/prog_rom.v:8$43'.
+No latch inferred for signal `\regfile.$mem2reg_rd$\registers$src/regfile.v:51$13_DATA' from process `\regfile.$proc$src/regfile.v:0$31'.
+No latch inferred for signal `\regfile.$mem2reg_rd$\registers$src/regfile.v:50$12_DATA' from process `\regfile.$proc$src/regfile.v:0$28'.
+No latch inferred for signal `\alu.\y' from process `\alu.$proc$src/alu.v:10$1'.
+
+10.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\risc8_uart_top.\rx_buf' using process `\risc8_uart_top.$proc$src/risc8_uart_top.v:78$105'.
+  created $adff cell `$procdff$422' with positive edge clock and negative level reset.
+Creating register for signal `\risc8_uart_top.\rx_pending' using process `\risc8_uart_top.$proc$src/risc8_uart_top.v:78$105'.
+  created $adff cell `$procdff$423' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\state' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_tx.v:57$125'.
+  created $adff cell `$procdff$424' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\tx' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_tx.v:57$125'.
+  created $adff cell `$procdff$425' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\clk_cnt' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_tx.v:57$125'.
+  created $adff cell `$procdff$426' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\bit_idx' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_tx.v:57$125'.
+  created $adff cell `$procdff$427' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\shreg' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_tx.v:57$125'.
+  created $adff cell `$procdff$428' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\state' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:61$115'.
+  created $adff cell `$procdff$429' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\data' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:61$115'.
+  created $adff cell `$procdff$430' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\clk_cnt' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:61$115'.
+  created $adff cell `$procdff$431' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\bit_idx' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:61$115'.
+  created $adff cell `$procdff$432' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\valid' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:61$115'.
+  created $adff cell `$procdff$433' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\shift_reg' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:61$115'.
+  created $adff cell `$procdff$434' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\rx_sync1' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:51$113'.
+  created $adff cell `$procdff$435' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.\rx_sync2' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:51$113'.
+  created $adff cell `$procdff$436' with positive edge clock and negative level reset.
+Creating register for signal `\risc8_core.\state' using process `\risc8_core.$proc$src/risc8_core.v:145$74'.
+  created $adff cell `$procdff$437' with positive edge clock and negative level reset.
+Creating register for signal `\risc8_core.\pc' using process `\risc8_core.$proc$src/risc8_core.v:145$74'.
+  created $adff cell `$procdff$438' with positive edge clock and negative level reset.
+Creating register for signal `\risc8_core.\ir' using process `\risc8_core.$proc$src/risc8_core.v:145$74'.
+  created $adff cell `$procdff$439' with positive edge clock and negative level reset.
+Creating register for signal `\risc8_core.\opa' using process `\risc8_core.$proc$src/risc8_core.v:145$74'.
+  created $adff cell `$procdff$440' with positive edge clock and negative level reset.
+Creating register for signal `\risc8_core.\opb' using process `\risc8_core.$proc$src/risc8_core.v:145$74'.
+  created $adff cell `$procdff$441' with positive edge clock and negative level reset.
+Creating register for signal `\data_ram.$memwr$\mem$src/data_ram.v:42$34_ADDR' using process `\data_ram.$proc$src/data_ram.v:40$35'.
+  created $dff cell `$procdff$442' with positive edge clock.
+Creating register for signal `\data_ram.$memwr$\mem$src/data_ram.v:42$34_DATA' using process `\data_ram.$proc$src/data_ram.v:40$35'.
+  created $dff cell `$procdff$443' with positive edge clock.
+Creating register for signal `\data_ram.$memwr$\mem$src/data_ram.v:42$34_EN' using process `\data_ram.$proc$src/data_ram.v:40$35'.
+  created $dff cell `$procdff$444' with positive edge clock.
+Creating register for signal `\regfile.\i' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$445' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\registers[0]' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$446' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\registers[1]' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$447' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\registers[2]' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$448' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\registers[3]' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$449' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\registers[4]' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$450' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\registers[5]' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$451' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\registers[6]' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$452' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\registers[7]' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$453' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.$mem2reg_wr$\registers$src/regfile.v:46$11_ADDR' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$454' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.$mem2reg_wr$\registers$src/regfile.v:46$11_DATA' using process `\regfile.$proc$src/regfile.v:40$14'.
+  created $adff cell `$procdff$455' with positive edge clock and negative level reset.
+
+10.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+10.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\risc8_uart_top.$proc$src/risc8_uart_top.v:95$109'.
+Removing empty process `risc8_uart_top.$proc$src/risc8_uart_top.v:95$109'.
+Found and cleaned up 2 empty switches in `\risc8_uart_top.$proc$src/risc8_uart_top.v:78$105'.
+Removing empty process `risc8_uart_top.$proc$src/risc8_uart_top.v:78$105'.
+Found and cleaned up 6 empty switches in `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_tx.v:57$125'.
+Removing empty process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_tx.v:57$125'.
+Found and cleaned up 7 empty switches in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:61$115'.
+Removing empty process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:61$115'.
+Removing empty process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$proc$src/uart_rx.v:51$113'.
+Found and cleaned up 3 empty switches in `\risc8_core.$proc$src/risc8_core.v:145$74'.
+Removing empty process `risc8_core.$proc$src/risc8_core.v:145$74'.
+Found and cleaned up 1 empty switch in `\prog_rom.$proc$src/prog_rom.v:8$43'.
+Removing empty process `prog_rom.$proc$src/prog_rom.v:8$43'.
+Found and cleaned up 1 empty switch in `\data_ram.$proc$src/data_ram.v:40$35'.
+Removing empty process `data_ram.$proc$src/data_ram.v:40$35'.
+Found and cleaned up 1 empty switch in `\regfile.$proc$src/regfile.v:0$31'.
+Removing empty process `regfile.$proc$src/regfile.v:0$31'.
+Found and cleaned up 1 empty switch in `\regfile.$proc$src/regfile.v:0$28'.
+Removing empty process `regfile.$proc$src/regfile.v:0$28'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$src/regfile.v:40$14'.
+Removing empty process `regfile.$proc$src/regfile.v:40$14'.
+Found and cleaned up 1 empty switch in `\alu.$proc$src/alu.v:10$1'.
+Removing empty process `alu.$proc$src/alu.v:10$1'.
+Cleaned up 27 empty switches.
+
+10.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module risc8_uart_top.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+<suppressed ~5 debug messages>
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+<suppressed ~8 debug messages>
+Optimizing module risc8_core.
+<suppressed ~4 debug messages>
+Optimizing module prog_rom.
+<suppressed ~1 debug messages>
+Optimizing module data_ram.
+Optimizing module regfile.
+<suppressed ~6 debug messages>
+Optimizing module alu.
+<suppressed ~2 debug messages>
+
+10.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module risc8_uart_top.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module risc8_core.
+Optimizing module prog_rom.
+Optimizing module data_ram.
+Optimizing module regfile.
+Optimizing module alu.
+
+10.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \risc8_uart_top..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \alu..
+Removed 16 unused cells and 146 unused wires.
+<suppressed ~25 debug messages>
+
+10.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000...
+Checking module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000...
+Checking module alu...
+Checking module data_ram...
+Checking module prog_rom...
+Checking module regfile...
+Checking module risc8_core...
+Checking module risc8_uart_top...
+Found and reported 0 problems.
+
+10.6. Executing OPT pass (performing simple optimizations).
+
+10.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+<suppressed ~33 debug messages>
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+<suppressed ~42 debug messages>
+Finding identical cells in module `\alu'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\risc8_core'.
+<suppressed ~27 debug messages>
+Finding identical cells in module `\risc8_uart_top'.
+<suppressed ~12 debug messages>
+Removed a total of 41 cells.
+
+10.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 8/9 on $pmux $procmux$319.
+    dead port 8/9 on $pmux $procmux$328.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/3 on $pmux $procmux$137.
+    dead port 2/3 on $pmux $procmux$137.
+Removed 4 multiplexer ports.
+<suppressed ~36 debug messages>
+
+10.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+    New ctrl vector for $pmux cell $procmux$166: { $procmux$164_CMP $procmux$160_CMP $auto$opt_reduce.cc:134:opt_pmux$458 }
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+    New ctrl vector for $pmux cell $procmux$412: { $procmux$420_CMP $procmux$419_CMP $procmux$418_CMP $procmux$417_CMP $procmux$416_CMP $procmux$415_CMP $procmux$414_CMP $auto$opt_reduce.cc:134:opt_pmux$460 }
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+    Consolidated identical input bits for $mux cell $procmux$311:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$38
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$38 [0]
+      New connections: $0$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$38 [7:1] = { $0$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$38 [0] $0$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$38 [0] $0$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$38 [0] $0$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$38 [0] $0$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$38 [0] $0$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$38 [0] $0$memwr$\mem$src/data_ram.v:42$34_EN[7:0]$38 [0] }
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 3 changes.
+
+10.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 3 cells.
+
+10.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+Removed 4 unused cells and 49 unused wires.
+<suppressed ~11 debug messages>
+
+10.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+10.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+    New ctrl vector for $pmux cell $procmux$236: { $procmux$232_CMP $procmux$248_CMP $auto$opt_reduce.cc:134:opt_pmux$462 }
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+    New ctrl vector for $pmux cell $procmux$155: { $procmux$165_CMP $auto$opt_reduce.cc:134:opt_pmux$464 }
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 2 changes.
+
+10.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+
+10.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+10.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 0 changes.
+
+10.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+
+10.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.6.23. Finished OPT passes. (There is nothing left to do.)
+
+10.7. Executing FSM pass (extract and optimize FSM).
+
+10.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.state.
+Not marking $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking risc8_core.state as FSM state register:
+    Circuit seems to be self-resetting.
+
+10.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+  found $adff cell for state register: $procdff$429
+  root of input selection tree: $0\state[1:0]
+  found reset state: 2'00 (from async reset)
+  found ctrl input: $procmux$216_CMP
+  found ctrl input: $procmux$222_CMP
+  found ctrl input: $procmux$248_CMP
+  found ctrl input: $procmux$232_CMP
+  found ctrl input: \bit_done
+  found ctrl input: $eq$src/uart_rx.v:100$120_Y
+  found state code: 2'11
+  found ctrl input: \mid_bit
+  found ctrl input: \rx_sync2
+  found state code: 2'10
+  found state code: 2'01
+  found ctrl output: $procmux$216_CMP
+  found ctrl output: $procmux$222_CMP
+  found ctrl output: $procmux$232_CMP
+  found ctrl output: $procmux$248_CMP
+  ctrl inputs: { $eq$src/uart_rx.v:100$120_Y \mid_bit \rx_sync2 \bit_done }
+  ctrl outputs: { $procmux$248_CMP $procmux$232_CMP $procmux$222_CMP $procmux$216_CMP $0\state[1:0] }
+  transition:       2'00 4'--0- ->       2'01 6'010001
+  transition:       2'00 4'--1- ->       2'00 6'010000
+  transition:       2'10 4'---0 ->       2'10 6'001010
+  transition:       2'10 4'0--1 ->       2'10 6'001010
+  transition:       2'10 4'1--1 ->       2'11 6'001011
+  transition:       2'01 4'-0-- ->       2'01 6'100001
+  transition:       2'01 4'-10- ->       2'10 6'100010
+  transition:       2'01 4'-11- ->       2'00 6'100000
+  transition:       2'11 4'---0 ->       2'11 6'000111
+  transition:       2'11 4'---1 ->       2'00 6'000100
+
+10.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$465' from module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+
+10.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+Removed 12 unused cells and 12 unused wires.
+<suppressed ~13 debug messages>
+
+10.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$465' from module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+  Removing unused output signal $0\state[1:0] [0].
+  Removing unused output signal $0\state[1:0] [1].
+
+10.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$465' from module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+10.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$465' from module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000':
+-------------------------------------
+
+  Information on FSM $fsm$\state$465 (\state):
+
+  Number of input signals:    4
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \bit_done
+    1: \rx_sync2
+    2: \mid_bit
+    3: $eq$src/uart_rx.v:100$120_Y
+
+  Output signals:
+    0: $procmux$216_CMP
+    1: $procmux$222_CMP
+    2: $procmux$232_CMP
+    3: $procmux$248_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'--1-   ->     0 4'0100
+      1:     0 4'--0-   ->     2 4'0100
+      2:     1 4'---0   ->     1 4'0010
+      3:     1 4'0--1   ->     1 4'0010
+      4:     1 4'1--1   ->     3 4'0010
+      5:     2 4'-11-   ->     0 4'1000
+      6:     2 4'-10-   ->     1 4'1000
+      7:     2 4'-0--   ->     2 4'1000
+      8:     3 4'---1   ->     0 4'0001
+      9:     3 4'---0   ->     3 4'0001
+
+-------------------------------------
+
+10.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$465' from module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+
+10.8. Executing OPT pass (performing simple optimizations).
+
+10.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+<suppressed ~6 debug messages>
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 1 cells.
+
+10.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+10.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 0 changes.
+
+10.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$434 ($adff) from module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000 (D = { \rx_sync2 \shift_reg [7:1] }, Q = \shift_reg).
+Adding EN signal on $procdff$432 ($adff) from module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000 (D = $0\bit_idx[2:0], Q = \bit_idx).
+Adding EN signal on $procdff$431 ($adff) from module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000 (D = $0\clk_cnt[15:0], Q = \clk_cnt).
+Adding EN signal on $procdff$430 ($adff) from module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000 (D = \shift_reg, Q = \data).
+Adding EN signal on $procdff$428 ($adff) from module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000 (D = $0\shreg[7:0], Q = \shreg).
+Adding EN signal on $procdff$427 ($adff) from module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000 (D = $0\bit_idx[2:0], Q = \bit_idx).
+Adding EN signal on $procdff$424 ($adff) from module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000 (D = $0\state[1:0], Q = \state).
+Adding EN signal on $procdff$453 ($adff) from module regfile (D = \wdata, Q = \registers[7]).
+Adding EN signal on $procdff$452 ($adff) from module regfile (D = \wdata, Q = \registers[6]).
+Adding EN signal on $procdff$451 ($adff) from module regfile (D = \wdata, Q = \registers[5]).
+Adding EN signal on $procdff$450 ($adff) from module regfile (D = \wdata, Q = \registers[4]).
+Adding EN signal on $procdff$449 ($adff) from module regfile (D = \wdata, Q = \registers[3]).
+Adding EN signal on $procdff$448 ($adff) from module regfile (D = \wdata, Q = \registers[2]).
+Adding EN signal on $procdff$447 ($adff) from module regfile (D = \wdata, Q = \registers[1]).
+Adding EN signal on $procdff$441 ($adff) from module risc8_core (D = \opb_next, Q = \opb).
+Adding EN signal on $procdff$440 ($adff) from module risc8_core (D = \opa_next, Q = \opa).
+Adding EN signal on $procdff$439 ($adff) from module risc8_core (D = \instr_in, Q = \ir).
+Adding EN signal on $procdff$438 ($adff) from module risc8_core (D = $0\pc[7:0], Q = \pc).
+Adding EN signal on $procdff$423 ($adff) from module risc8_uart_top (D = $0\rx_pending[0:0], Q = \rx_pending).
+Adding EN signal on $procdff$422 ($adff) from module risc8_uart_top (D = \rx_data, Q = \rx_buf).
+
+10.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+Removed 22 unused cells and 32 unused wires.
+<suppressed ~26 debug messages>
+
+10.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+<suppressed ~2 debug messages>
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+<suppressed ~3 debug messages>
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+<suppressed ~1 debug messages>
+Optimizing module risc8_uart_top.
+<suppressed ~1 debug messages>
+
+10.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+10.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 0 changes.
+
+10.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 4 cells.
+
+10.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+10.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+10.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 0 changes.
+
+10.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+
+10.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.8.23. Finished OPT passes. (There is nothing left to do.)
+
+10.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 5 bits (of 16) from port B of cell $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$eq$src/uart_rx.v:48$111 ($eq).
+Removed top 6 bits (of 16) from port B of cell $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$eq$src/uart_rx.v:49$112 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$add$src/uart_rx.v:103$121 ($add).
+Removed top 15 bits (of 16) from port B of cell $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$add$src/uart_rx.v:106$122 ($add).
+Removed top 1 bits (of 2) from port B of cell $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$auto$opt_dff.cc:195:make_patterns_logic$526 ($ne).
+Removed top 1 bits (of 2) from port B of cell $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$auto$fsm_map.cc:77:implement_pattern_cache$493 ($eq).
+Removed top 1 bits (of 2) from port B of cell $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$procmux$164_CMP0 ($eq).
+Removed top 5 bits (of 16) from port B of cell $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$eq$src/uart_tx.v:55$124 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$add$src/uart_tx.v:95$129 ($add).
+Removed top 15 bits (of 16) from port B of cell $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$add$src/uart_tx.v:107$131 ($add).
+Removed top 1 bits (of 3) from port B of cell $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.$auto$opt_dff.cc:195:make_patterns_logic$571 ($ne).
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$415_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$416_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$417_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$418_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell alu.$procmux$419_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell alu.$procmux$420_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell alu.$procmux$421_CMP0 ($eq).
+Removed top 6 bits (of 8) from port B of cell prog_rom.$procmux$306_CMP0 ($eq).
+Removed top 6 bits (of 8) from port B of cell prog_rom.$procmux$307_CMP0 ($eq).
+Removed top 7 bits (of 8) from port B of cell prog_rom.$procmux$308_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell regfile.$procmux$324_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell regfile.$procmux$325_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell regfile.$procmux$326_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell regfile.$procmux$333_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell regfile.$procmux$334_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell regfile.$procmux$335_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell regfile.$procmux$375_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell regfile.$procmux$385_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell regfile.$procmux$396_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell risc8_core.$le$src/risc8_core.v:99$46 ($le).
+Removed top 3 bits (of 4) from port B of cell risc8_core.$ge$src/risc8_core.v:103$49 ($ge).
+Removed top 7 bits (of 8) from port B of cell risc8_core.$add$src/risc8_core.v:156$76 ($add).
+Removed top 1 bits (of 2) from port B of cell risc8_core.$procmux$283_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell risc8_core.$auto$opt_dff.cc:195:make_patterns_logic$604 ($ne).
+Removed top 4 bits (of 8) from port B of cell risc8_uart_top.$le$src/risc8_uart_top.v:100$110 ($le).
+
+10.10. Executing PEEPOPT pass (run peephole optimizers).
+
+10.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+
+10.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000:
+  creating $macc model for $add$src/uart_rx.v:103$121 ($add).
+  creating $macc model for $add$src/uart_rx.v:106$122 ($add).
+  creating $alu model for $macc $add$src/uart_rx.v:106$122.
+  creating $alu model for $macc $add$src/uart_rx.v:103$121.
+  creating $alu cell for $add$src/uart_rx.v:103$121: $auto$alumacc.cc:485:replace_alu$611
+  creating $alu cell for $add$src/uart_rx.v:106$122: $auto$alumacc.cc:485:replace_alu$614
+  created 2 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000:
+  creating $macc model for $add$src/uart_tx.v:107$131 ($add).
+  creating $macc model for $add$src/uart_tx.v:95$129 ($add).
+  creating $alu model for $macc $add$src/uart_tx.v:95$129.
+  creating $alu model for $macc $add$src/uart_tx.v:107$131.
+  creating $alu cell for $add$src/uart_tx.v:107$131: $auto$alumacc.cc:485:replace_alu$617
+  creating $alu cell for $add$src/uart_tx.v:95$129: $auto$alumacc.cc:485:replace_alu$620
+  created 2 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module alu:
+  creating $macc model for $add$src/alu.v:12$2 ($add).
+  creating $macc model for $sub$src/alu.v:13$3 ($sub).
+  creating $alu model for $macc $sub$src/alu.v:13$3.
+  creating $alu model for $macc $add$src/alu.v:12$2.
+  creating $alu cell for $add$src/alu.v:12$2: $auto$alumacc.cc:485:replace_alu$623
+  creating $alu cell for $sub$src/alu.v:13$3: $auto$alumacc.cc:485:replace_alu$626
+  created 2 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module data_ram:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module prog_rom:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module regfile:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module risc8_core:
+  creating $macc model for $add$src/risc8_core.v:156$76 ($add).
+  creating $alu model for $macc $add$src/risc8_core.v:156$76.
+  creating $alu model for $ge$src/risc8_core.v:103$49 ($ge): new $alu
+  creating $alu model for $le$src/risc8_core.v:103$51 ($le): new $alu
+  creating $alu model for $le$src/risc8_core.v:99$46 ($le): new $alu
+  creating $alu model for $eq$src/risc8_core.v:105$53 ($eq): merged with $le$src/risc8_core.v:103$51.
+  creating $alu cell for $le$src/risc8_core.v:99$46: $auto$alumacc.cc:485:replace_alu$632
+  creating $alu cell for $le$src/risc8_core.v:103$51, $eq$src/risc8_core.v:105$53: $auto$alumacc.cc:485:replace_alu$645
+  creating $alu cell for $ge$src/risc8_core.v:103$49: $auto$alumacc.cc:485:replace_alu$654
+  creating $alu cell for $add$src/risc8_core.v:156$76: $auto$alumacc.cc:485:replace_alu$663
+  created 4 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module risc8_uart_top:
+  creating $alu model for $le$src/risc8_uart_top.v:100$110 ($le): new $alu
+  creating $alu cell for $le$src/risc8_uart_top.v:100$110: $auto$alumacc.cc:485:replace_alu$667
+  created 1 $alu and 0 $macc cells.
+
+10.13. Executing SHARE pass (SAT-based resource sharing).
+
+10.14. Executing OPT pass (performing simple optimizations).
+
+10.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+10.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 0 changes.
+
+10.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~2 debug messages>
+
+10.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+10.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 0 changes.
+
+10.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+
+10.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.14.16. Finished OPT passes. (There is nothing left to do.)
+
+10.15. Executing MEMORY pass.
+
+10.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+10.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+10.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing data_ram.mem write port 0.
+
+10.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+10.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem'[0] in module `\data_ram': no output FF found.
+Checking read port address `\mem'[0] in module `\data_ram': no address FF found.
+
+10.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+
+10.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+10.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+10.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+
+10.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+10.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+
+10.17. Executing OPT pass (performing simple optimizations).
+
+10.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+<suppressed ~7 debug messages>
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+<suppressed ~15 debug messages>
+Optimizing module alu.
+Optimizing module data_ram.
+<suppressed ~3 debug messages>
+Optimizing module prog_rom.
+Optimizing module regfile.
+<suppressed ~2 debug messages>
+Optimizing module risc8_core.
+<suppressed ~5 debug messages>
+Optimizing module risc8_uart_top.
+<suppressed ~4 debug messages>
+
+10.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 3 cells.
+
+10.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+Removed 8 unused cells and 32 unused wires.
+<suppressed ~14 debug messages>
+
+10.17.5. Finished fast OPT passes.
+
+10.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \mem in module \data_ram:
+  created 16 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+
+10.19. Executing OPT pass (performing simple optimizations).
+
+10.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+<suppressed ~8 debug messages>
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+10.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+    Consolidated identical input bits for $pmux cell $procmux$305:
+      Old ports: A=16'0000000000000000, B=64'1000001011110000100001000100000110110100010000001111000000000000, Y=\instr
+      New ports: A=7'0000000, B=28'1000110100110110111001110000, Y={ \instr [15:14] \instr [12] \instr [10] \instr [6] \instr [4] \instr [0] }
+      New connections: { \instr [13] \instr [11] \instr [9:7] \instr [5] \instr [3:1] } = { \instr [12] 1'0 \instr [4] 1'0 \instr [4] \instr [4] 3'000 }
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+    Consolidated identical input bits for $mux cell $procmux$279:
+      Old ports: A=2'00, B=2'11, Y=$procmux$279_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$279_Y [0]
+      New connections: $procmux$279_Y [1] = $procmux$279_Y [0]
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 2 changes.
+
+10.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.19.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$412 in front of them:
+        $auto$alumacc.cc:485:replace_alu$623
+        $auto$alumacc.cc:485:replace_alu$626
+
+10.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+Removed 0 unused cells and 42 unused wires.
+<suppressed ~2 debug messages>
+
+10.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+<suppressed ~1 debug messages>
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+<suppressed ~1 debug messages>
+Optimizing module risc8_uart_top.
+
+10.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+10.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+    New ctrl vector for $pmux cell $procmux$412: { $procmux$419_CMP $procmux$418_CMP $procmux$417_CMP $procmux$416_CMP $procmux$415_CMP $procmux$414_CMP $auto$opt_reduce.cc:134:opt_pmux$913 }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:128:opt_pmux$912: { $procmux$421_CMP $procmux$420_CMP $procmux$413_CMP }
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 2 changes.
+
+10.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.19.14. Executing OPT_SHARE pass.
+
+10.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\mem[9]$718 ($dff) from module data_ram (D = \wdata, Q = \mem[9]).
+Adding EN signal on $memory\mem[8]$716 ($dff) from module data_ram (D = \wdata, Q = \mem[8]).
+Adding EN signal on $memory\mem[7]$714 ($dff) from module data_ram (D = \wdata, Q = \mem[7]).
+Adding EN signal on $memory\mem[6]$712 ($dff) from module data_ram (D = \wdata, Q = \mem[6]).
+Adding EN signal on $memory\mem[5]$710 ($dff) from module data_ram (D = \wdata, Q = \mem[5]).
+Adding EN signal on $memory\mem[4]$708 ($dff) from module data_ram (D = \wdata, Q = \mem[4]).
+Adding EN signal on $memory\mem[3]$706 ($dff) from module data_ram (D = \wdata, Q = \mem[3]).
+Adding EN signal on $memory\mem[2]$704 ($dff) from module data_ram (D = \wdata, Q = \mem[2]).
+Adding EN signal on $memory\mem[1]$702 ($dff) from module data_ram (D = \wdata, Q = \mem[1]).
+Adding EN signal on $memory\mem[15]$730 ($dff) from module data_ram (D = \wdata, Q = \mem[15]).
+Adding EN signal on $memory\mem[14]$728 ($dff) from module data_ram (D = \wdata, Q = \mem[14]).
+Adding EN signal on $memory\mem[13]$726 ($dff) from module data_ram (D = \wdata, Q = \mem[13]).
+Adding EN signal on $memory\mem[12]$724 ($dff) from module data_ram (D = \wdata, Q = \mem[12]).
+Adding EN signal on $memory\mem[11]$722 ($dff) from module data_ram (D = \wdata, Q = \mem[11]).
+Adding EN signal on $memory\mem[10]$720 ($dff) from module data_ram (D = \wdata, Q = \mem[10]).
+Adding EN signal on $memory\mem[0]$700 ($dff) from module data_ram (D = \wdata, Q = \mem[0]).
+
+10.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+Removed 16 unused cells and 17 unused wires.
+<suppressed ~18 debug messages>
+
+10.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_ram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \risc8_uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+10.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \data_ram.
+  Optimizing cells in module \prog_rom.
+  Optimizing cells in module \regfile.
+  Optimizing cells in module \risc8_core.
+  Optimizing cells in module \risc8_uart_top.
+Performed a total of 0 changes.
+
+10.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 0 cells.
+
+10.19.22. Executing OPT_SHARE pass.
+
+10.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+
+10.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+Optimizing module risc8_uart_top.
+
+10.19.26. Finished OPT passes. (There is nothing left to do.)
+
+10.20. Executing TECHMAP pass (map to technology primitives).
+
+10.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+10.20.2. Continuing TECHMAP pass.
+Using template $paramod$fc16b9f758000d363d24f130038bd99b46b4fa1b\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod$6b90a16b6f3b57b9c9d958838204f952a01dc262\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$7af24cf7f572852703f08ef7a936c59efa2c57af\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using template $paramod$adbaf76fa5a3091a329503792521395f8ff4d1a4\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod$e830d104b5de63a966ae948f6aff012e63986700\_90_pmux for cells of type $pmux.
+Using template $paramod$1aae2e481057835cbb335f7135d1019c7cf8d22d\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $dffe.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod$d7387fdb214042e5ef2d69a3f74948694b4bb65e\_90_pmux for cells of type $pmux.
+Using template $paramod$fd7bfb1a4f3a7c2ac1a35670d0fa64ccc7b91841\_90_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod$0d149ffe75563ef6fcc1a3dddc59d00af28651a7\_90_pmux for cells of type $pmux.
+No more expansions possible.
+<suppressed ~1651 debug messages>
+
+10.21. Executing OPT pass (performing simple optimizations).
+
+10.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+<suppressed ~197 debug messages>
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+<suppressed ~189 debug messages>
+Optimizing module alu.
+<suppressed ~97 debug messages>
+Optimizing module data_ram.
+Optimizing module prog_rom.
+<suppressed ~66 debug messages>
+Optimizing module regfile.
+<suppressed ~73 debug messages>
+Optimizing module risc8_core.
+<suppressed ~177 debug messages>
+Optimizing module risc8_uart_top.
+<suppressed ~58 debug messages>
+
+10.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+<suppressed ~78 debug messages>
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+<suppressed ~57 debug messages>
+Finding identical cells in module `\alu'.
+<suppressed ~72 debug messages>
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+<suppressed ~57 debug messages>
+Finding identical cells in module `\regfile'.
+<suppressed ~105 debug messages>
+Finding identical cells in module `\risc8_core'.
+<suppressed ~99 debug messages>
+Finding identical cells in module `\risc8_uart_top'.
+<suppressed ~69 debug messages>
+Removed a total of 179 cells.
+
+10.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+Removed 67 unused cells and 1047 unused wires.
+<suppressed ~75 debug messages>
+
+10.21.5. Finished fast OPT passes.
+
+10.22. Executing ABC pass (technology mapping using ABC).
+
+10.22.1. Extracting gate netlist of module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000' to `<abc-temp-dir>/input.blif'..
+Extracted 222 gates and 247 wires to a netlist network with 24 inputs and 27 outputs.
+
+10.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:              NAND cells:       12
+ABC RESULTS:             ORNOT cells:       14
+ABC RESULTS:               XOR cells:       14
+ABC RESULTS:                OR cells:       73
+ABC RESULTS:            ANDNOT cells:       69
+ABC RESULTS:        internal signals:      196
+ABC RESULTS:           input signals:       24
+ABC RESULTS:          output signals:       27
+Removing temp directory.
+
+10.22.2. Extracting gate netlist of module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000' to `<abc-temp-dir>/input.blif'..
+Extracted 153 gates and 193 wires to a netlist network with 38 inputs and 34 outputs.
+
+10.22.2.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:              NAND cells:       11
+ABC RESULTS:             ORNOT cells:       11
+ABC RESULTS:               MUX cells:        8
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:       37
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:                OR cells:       39
+ABC RESULTS:               XOR cells:       16
+ABC RESULTS:        internal signals:      121
+ABC RESULTS:           input signals:       38
+ABC RESULTS:          output signals:       34
+Removing temp directory.
+
+10.22.3. Extracting gate netlist of module `\alu' to `<abc-temp-dir>/input.blif'..
+Extracted 238 gates and 259 wires to a netlist network with 20 inputs and 8 outputs.
+
+10.22.3.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:               NOT cells:       11
+ABC RESULTS:               MUX cells:        7
+ABC RESULTS:               XOR cells:       21
+ABC RESULTS:              XNOR cells:        8
+ABC RESULTS:               NOR cells:       13
+ABC RESULTS:              NAND cells:       12
+ABC RESULTS:                OR cells:       48
+ABC RESULTS:            ANDNOT cells:       98
+ABC RESULTS:        internal signals:      231
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+10.22.4. Extracting gate netlist of module `\data_ram' to `<abc-temp-dir>/input.blif'..
+Extracted 164 gates and 297 wires to a netlist network with 133 inputs and 24 outputs.
+
+10.22.4.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.22.4.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:               MUX cells:      120
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:                OR cells:       18
+ABC RESULTS:            ANDNOT cells:       16
+ABC RESULTS:        internal signals:      140
+ABC RESULTS:           input signals:      133
+ABC RESULTS:          output signals:       24
+Removing temp directory.
+
+10.22.5. Extracting gate netlist of module `\prog_rom' to `<abc-temp-dir>/input.blif'..
+Extracted 34 gates and 43 wires to a netlist network with 8 inputs and 7 outputs.
+
+10.22.5.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.22.5.2. Re-integrating ABC results.
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:                OR cells:        8
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:               NOR cells:        5
+ABC RESULTS:            ANDNOT cells:        7
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:        internal signals:       28
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+
+10.22.6. Extracting gate netlist of module `\regfile' to `<abc-temp-dir>/input.blif'..
+Extracted 288 gates and 355 wires to a netlist network with 66 inputs and 23 outputs.
+
+10.22.6.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.22.6.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:       17
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:              NAND cells:        7
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:                OR cells:       76
+ABC RESULTS:               MUX cells:       16
+ABC RESULTS:            ANDNOT cells:      151
+ABC RESULTS:        internal signals:      266
+ABC RESULTS:           input signals:       66
+ABC RESULTS:          output signals:       23
+Removing temp directory.
+
+10.22.7. Extracting gate netlist of module `\risc8_core' to `<abc-temp-dir>/input.blif'..
+Extracted 134 gates and 200 wires to a netlist network with 65 inputs and 44 outputs.
+
+10.22.7.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.22.7.2. Re-integrating ABC results.
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:               XOR cells:        4
+ABC RESULTS:               MUX cells:       36
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:       17
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:                OR cells:       24
+ABC RESULTS:        internal signals:       91
+ABC RESULTS:           input signals:       65
+ABC RESULTS:          output signals:       44
+Removing temp directory.
+
+10.22.8. Extracting gate netlist of module `\risc8_uart_top' to `<abc-temp-dir>/input.blif'..
+Extracted 66 gates and 96 wires to a netlist network with 29 inputs and 11 outputs.
+
+10.22.8.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.22.8.2. Re-integrating ABC results.
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:                OR cells:       15
+ABC RESULTS:            ANDNOT cells:       24
+ABC RESULTS:               MUX cells:        8
+ABC RESULTS:        internal signals:       56
+ABC RESULTS:           input signals:       29
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+10.23. Executing OPT pass (performing simple optimizations).
+
+10.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000.
+Optimizing module alu.
+Optimizing module data_ram.
+<suppressed ~56 debug messages>
+Optimizing module prog_rom.
+Optimizing module regfile.
+Optimizing module risc8_core.
+<suppressed ~16 debug messages>
+Optimizing module risc8_uart_top.
+
+10.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Finding identical cells in module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\data_ram'.
+Finding identical cells in module `\prog_rom'.
+Finding identical cells in module `\regfile'.
+Finding identical cells in module `\risc8_core'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\risc8_uart_top'.
+Removed a total of 5 cells.
+
+10.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \data_ram..
+Finding unused cells or wires in module \prog_rom..
+Finding unused cells or wires in module \regfile..
+Finding unused cells or wires in module \risc8_core..
+Finding unused cells or wires in module \risc8_uart_top..
+Removed 4 unused cells and 1016 unused wires.
+<suppressed ~18 debug messages>
+
+10.23.5. Finished fast OPT passes.
+
+10.24. Executing HIERARCHY pass (managing design hierarchy).
+
+10.24.1. Analyzing design hierarchy..
+Top module:  \risc8_uart_top
+Used module:     \risc8_core
+Used module:         \alu
+Used module:         \regfile
+Used module:     \data_ram
+Used module:     \prog_rom
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+
+10.24.2. Analyzing design hierarchy..
+Top module:  \risc8_uart_top
+Used module:     \risc8_core
+Used module:         \alu
+Used module:         \regfile
+Used module:     \data_ram
+Used module:     \prog_rom
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000
+Removed 0 unused modules.
+
+10.25. Printing statistics.
+
+=== $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000 ===
+
+   Number of wires:                189
+   Number of wire bits:            240
+   Number of public wires:          11
+   Number of public wire bits:      45
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                237
+     $_ANDNOT_                      69
+     $_AND_                          4
+     $_DFFE_PN0P_                   35
+     $_DFF_PN0_                      4
+     $_DFF_PN1_                      3
+     $_MUX_                          1
+     $_NAND_                        12
+     $_NOR_                          4
+     $_NOT_                          1
+     $_ORNOT_                       14
+     $_OR_                          73
+     $_XNOR_                         3
+     $_XOR_                         14
+
+=== $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000 ===
+
+   Number of wires:                115
+   Number of wire bits:            172
+   Number of public wires:          10
+   Number of public wire bits:      42
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                161
+     $_ANDNOT_                      36
+     $_AND_                          6
+     $_DFFE_PN0P_                   13
+     $_DFF_PN0_                     16
+     $_DFF_PN1_                      1
+     $_MUX_                          8
+     $_NAND_                        11
+     $_NOR_                          2
+     $_NOT_                          1
+     $_ORNOT_                       11
+     $_OR_                          38
+     $_XNOR_                         2
+     $_XOR_                         16
+
+=== alu ===
+
+   Number of wires:                224
+   Number of wire bits:            248
+   Number of public wires:           4
+   Number of public wire bits:      28
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                228
+     $_ANDNOT_                      98
+     $_AND_                          5
+     $_MUX_                          7
+     $_NAND_                        12
+     $_NOR_                         13
+     $_NOT_                         11
+     $_ORNOT_                        5
+     $_OR_                          48
+     $_XNOR_                         8
+     $_XOR_                         21
+
+=== data_ram ===
+
+   Number of wires:                173
+   Number of wire bits:            302
+   Number of public wires:          21
+   Number of public wire bits:     150
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                288
+     $_ANDNOT_                      16
+     $_DFFE_PP_                    128
+     $_MUX_                        120
+     $_NAND_                         2
+     $_ORNOT_                        4
+     $_OR_                          18
+
+=== prog_rom ===
+
+   Number of wires:                 22
+   Number of wire bits:             44
+   Number of public wires:           2
+   Number of public wire bits:      24
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 27
+     $_ANDNOT_                       7
+     $_AND_                          2
+     $_NAND_                         1
+     $_NOR_                          5
+     $_ORNOT_                        4
+     $_OR_                           8
+
+=== regfile ===
+
+   Number of wires:                277
+   Number of wire bits:            353
+   Number of public wires:          16
+   Number of public wire bits:      92
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                333
+     $_ANDNOT_                     151
+     $_AND_                          4
+     $_DFFE_PN0P_                   56
+     $_MUX_                         16
+     $_NAND_                         7
+     $_NOT_                         17
+     $_ORNOT_                        6
+     $_OR_                          76
+
+=== risc8_core ===
+
+   Number of wires:                 92
+   Number of wire bits:            240
+   Number of public wires:          28
+   Number of public wire bits:     168
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                147
+     $_ANDNOT_                      17
+     $_AND_                          1
+     $_DFFE_PN0N_                   16
+     $_DFFE_PN0P_                   24
+     $_DFF_PN0_                      2
+     $_MUX_                         36
+     $_NAND_                         8
+     $_NOR_                          4
+     $_NOT_                          1
+     $_ORNOT_                        6
+     $_OR_                          23
+     $_XNOR_                         3
+     $_XOR_                          4
+     alu                             1
+     regfile                         1
+
+=== risc8_uart_top ===
+
+   Number of wires:                 65
+   Number of wire bits:            136
+   Number of public wires:          21
+   Number of public wire bits:      92
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $_ANDNOT_                      24
+     $_AND_                          2
+     $_DFFE_PN0P_                    9
+     $_MUX_                          8
+     $_NAND_                         3
+     $_ORNOT_                        2
+     $_OR_                          15
+     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000      1
+     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000      1
+     data_ram                        1
+     prog_rom                        1
+     risc8_core                      1
+
+=== design hierarchy ===
+
+   risc8_uart_top                    1
+     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000      1
+     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000      1
+     data_ram                        1
+     prog_rom                        1
+     risc8_core                      1
+       alu                           1
+       regfile                       1
+
+   Number of wires:               1157
+   Number of wire bits:           1735
+   Number of public wires:         113
+   Number of public wire bits:     641
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1482
+     $_ANDNOT_                     418
+     $_AND_                         24
+     $_DFFE_PN0N_                   16
+     $_DFFE_PN0P_                  137
+     $_DFFE_PP_                    128
+     $_DFF_PN0_                     22
+     $_DFF_PN1_                      4
+     $_MUX_                        196
+     $_NAND_                        56
+     $_NOR_                         28
+     $_NOT_                         31
+     $_ORNOT_                       52
+     $_OR_                         299
+     $_XNOR_                        16
+     $_XOR_                         55
+
+10.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000...
+Checking module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000...
+Checking module alu...
+Checking module data_ram...
+Checking module prog_rom...
+Checking module regfile...
+Checking module risc8_core...
+Checking module risc8_uart_top...
+Found and reported 0 problems.
+
+11. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000...
+Checking module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000...
+Checking module alu...
+Checking module data_ram...
+Checking module prog_rom...
+Checking module regfile...
+Checking module risc8_core...
+Checking module risc8_uart_top...
+Found and reported 0 problems.
+
+12. Printing statistics.
+
+=== $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000 ===
+
+   Number of wires:                189
+   Number of wire bits:            240
+   Number of public wires:          11
+   Number of public wire bits:      45
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                237
+     $_ANDNOT_                      69
+     $_AND_                          4
+     $_DFFE_PN0P_                   35
+     $_DFF_PN0_                      4
+     $_DFF_PN1_                      3
+     $_MUX_                          1
+     $_NAND_                        12
+     $_NOR_                          4
+     $_NOT_                          1
+     $_ORNOT_                       14
+     $_OR_                          73
+     $_XNOR_                         3
+     $_XOR_                         14
+
+=== $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000 ===
+
+   Number of wires:                115
+   Number of wire bits:            172
+   Number of public wires:          10
+   Number of public wire bits:      42
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                161
+     $_ANDNOT_                      36
+     $_AND_                          6
+     $_DFFE_PN0P_                   13
+     $_DFF_PN0_                     16
+     $_DFF_PN1_                      1
+     $_MUX_                          8
+     $_NAND_                        11
+     $_NOR_                          2
+     $_NOT_                          1
+     $_ORNOT_                       11
+     $_OR_                          38
+     $_XNOR_                         2
+     $_XOR_                         16
+
+=== alu ===
+
+   Number of wires:                224
+   Number of wire bits:            248
+   Number of public wires:           4
+   Number of public wire bits:      28
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                228
+     $_ANDNOT_                      98
+     $_AND_                          5
+     $_MUX_                          7
+     $_NAND_                        12
+     $_NOR_                         13
+     $_NOT_                         11
+     $_ORNOT_                        5
+     $_OR_                          48
+     $_XNOR_                         8
+     $_XOR_                         21
+
+=== data_ram ===
+
+   Number of wires:                173
+   Number of wire bits:            302
+   Number of public wires:          21
+   Number of public wire bits:     150
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                288
+     $_ANDNOT_                      16
+     $_DFFE_PP_                    128
+     $_MUX_                        120
+     $_NAND_                         2
+     $_ORNOT_                        4
+     $_OR_                          18
+
+=== prog_rom ===
+
+   Number of wires:                 22
+   Number of wire bits:             44
+   Number of public wires:           2
+   Number of public wire bits:      24
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 27
+     $_ANDNOT_                       7
+     $_AND_                          2
+     $_NAND_                         1
+     $_NOR_                          5
+     $_ORNOT_                        4
+     $_OR_                           8
+
+=== regfile ===
+
+   Number of wires:                277
+   Number of wire bits:            353
+   Number of public wires:          16
+   Number of public wire bits:      92
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                333
+     $_ANDNOT_                     151
+     $_AND_                          4
+     $_DFFE_PN0P_                   56
+     $_MUX_                         16
+     $_NAND_                         7
+     $_NOT_                         17
+     $_ORNOT_                        6
+     $_OR_                          76
+
+=== risc8_core ===
+
+   Number of wires:                 92
+   Number of wire bits:            240
+   Number of public wires:          28
+   Number of public wire bits:     168
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                147
+     $_ANDNOT_                      17
+     $_AND_                          1
+     $_DFFE_PN0N_                   16
+     $_DFFE_PN0P_                   24
+     $_DFF_PN0_                      2
+     $_MUX_                         36
+     $_NAND_                         8
+     $_NOR_                          4
+     $_NOT_                          1
+     $_ORNOT_                        6
+     $_OR_                          23
+     $_XNOR_                         3
+     $_XOR_                          4
+     alu                             1
+     regfile                         1
+
+=== risc8_uart_top ===
+
+   Number of wires:                 65
+   Number of wire bits:            136
+   Number of public wires:          21
+   Number of public wire bits:      92
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 68
+     $_ANDNOT_                      24
+     $_AND_                          2
+     $_DFFE_PN0P_                    9
+     $_MUX_                          8
+     $_NAND_                         3
+     $_ORNOT_                        2
+     $_OR_                          15
+     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000      1
+     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000      1
+     data_ram                        1
+     prog_rom                        1
+     risc8_core                      1
+
+=== design hierarchy ===
+
+   risc8_uart_top                    1
+     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000      1
+     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000      1
+     data_ram                        1
+     prog_rom                        1
+     risc8_core                      1
+       alu                           1
+       regfile                       1
+
+   Number of wires:               1157
+   Number of wire bits:           1735
+   Number of public wires:         113
+   Number of public wire bits:     641
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1482
+     $_ANDNOT_                     418
+     $_AND_                         24
+     $_DFFE_PN0N_                   16
+     $_DFFE_PN0P_                  137
+     $_DFFE_PP_                    128
+     $_DFF_PN0_                     22
+     $_DFF_PN1_                      4
+     $_MUX_                        196
+     $_NAND_                        56
+     $_NOR_                         28
+     $_NOT_                         31
+     $_ORNOT_                       52
+     $_OR_                         299
+     $_XNOR_                        16
+     $_XOR_                         55
+
+13. Executing Verilog backend.
+
+13.1. Executing BMUXMAP pass.
+
+13.2. Executing DEMUXMAP pass.
+Dumping module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Dumping module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000011011001000'.
+Dumping module `\alu'.
+Dumping module `\data_ram'.
+Dumping module `\prog_rom'.
+Dumping module `\regfile'.
+Dumping module `\risc8_core'.
+Dumping module `\risc8_uart_top'.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: ed413f94c5, CPU: user 0.67s system 0.04s, MEM: 21.67 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 35% 1x abc (0 sec), 17% 30x opt_expr (0 sec), ...

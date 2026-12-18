@@ -1,0 +1,22 @@
+{
+    "DESIGN_NAME": "risc8_uart_top",
+
+    "VERILOG_FILES": [
+        "dir::src/alu.v",
+        "dir::src/regfile.v",
+        "dir::src/data_ram.v",
+        "dir::src/prog_rom.v",
+        "dir::src/risc8_pipe.v",
+        "dir::src/uart_tx.v",
+        "dir::src/uart_rx.v",
+        "dir::src/amba/ahb_lite_master.v",
+        "dir::src/amba/ahb_lite_ram_slave.v",
+        "dir::src/risc8_uart_top.v"
+    ],
+
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 5.0,
+
+    "FP_CORE_UTIL": 30,
+    "PL_TARGET_DENSITY": 0.45
+}

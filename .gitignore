@@ -1,0 +1,39 @@
+pdk/
+openlane_work/designs/risc8_p5/runs/
+*.vcd
+*.log
+*.jou
+*.wdb
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+.Xil/
+.DS_Store
+
+# PDK and technology libraries
+pdk/
+
+# OpenLane generated runs
+openlane_work/designs/risc8_p5/runs/
+
+# Large physical design outputs
+
+# Compiled simulation binaries
+/build/ahb_check
+/build/core_check
+/build/master_check
+/build/p5_sim
+/build/p5_top_check
+/build/pipeline_top_check
+/build/tb_ahb_ram
+/build/tb_branch
+/build/tb_pipe
+/build/tb_pipe_no_fwd
+/build/tb_pipeline_top
+/build/tb_top.vvp
+/build/tb_wait
+
+# Simulation output binaries
+/sim/*.out

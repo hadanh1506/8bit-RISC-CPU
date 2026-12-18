@@ -1,0 +1,50 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 17 01:31:09 2026
+[*]
+[dumpfile] "/home/danhhavan/p5-amba-risc8/sim/tb_pipeline_top.vcd"
+[dumpfile_mtime] "Wed Dec  9 02:07:08 2026"
+[dumpfile_size] 17779
+[savefile] "/home/danhhavan/p5-amba-risc8/sim/P5_full_waveform.gtkw"
+[timestart] 0
+[size] 1920 973
+[pos] -27 -24
+*-17.866373 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_pipeline_top.
+[treeopen] tb_pipeline_top.uut.
+[treeopen] tb_pipeline_top.uut.u_cpu.
+[sst_width] 297
+[signals_width] 142
+[sst_expanded] 1
+[sst_vpaned_height] 287
+@22
+tb_pipeline_top.uut.u_ahb_master.HADDR[7:0]
+@28
+tb_pipeline_top.uut.u_ahb_master.HTRANS[1:0]
+tb_pipeline_top.uut.u_ahb_master.HWRITE
+tb_pipeline_top.uut.u_ahb_master.HSEL
+@22
+tb_pipeline_top.uut.u_ahb_master.HWDATA[7:0]
+tb_pipeline_top.uut.u_ahb_master.HRDATA[7:0]
+@28
+tb_pipeline_top.uut.u_ahb_master.HREADY
+@22
+tb_pipeline_top.uut.u_cpu.pc_out[7:0]
+tb_pipeline_top.uut.u_cpu.instr_in[15:0]
+tb_pipeline_top.uut.u_cpu.fd_instr[15:0]
+@28
+tb_pipeline_top.uut.u_cpu.stall_id
+tb_pipeline_top.uut.u_cpu.retire
+tb_pipeline_top.uut.u_uart_tx.tx
+@22
+tb_pipeline_top.uut.u_uart_tx.data[7:0]
+@28
+tb_pipeline_top.uut.u_uart_tx.start
+tb_pipeline_top.uut.u_uart_tx.busy
+tb_pipeline_top.uut.u_uart_rx.rx
+@22
+tb_pipeline_top.uut.u_uart_rx.data[7:0]
+@28
+tb_pipeline_top.uut.u_uart_rx.valid
+[pattern_trace] 1
+[pattern_trace] 0

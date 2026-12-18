@@ -1,0 +1,28 @@
+
+# P5 RISC8 + AHB-Lite + UART synthesis
+
+read_verilog -sv src/alu.v
+read_verilog -sv src/regfile.v
+read_verilog -sv src/data_ram.v
+read_verilog -sv src/prog_rom.v
+read_verilog -sv src/risc8_core.v
+read_verilog -sv src/uart_tx.v
+read_verilog -sv src/uart_rx.v
+read_verilog -sv src/amba/ahb_lite_master.v
+read_verilog -sv src/amba/ahb_lite_ram_slave.v
+read_verilog -sv src/risc8_uart_top.v
+
+hierarchy -check -top risc8_uart_top
+
+proc
+opt
+memory
+opt
+check
+
+synth -top risc8_uart_top -flatten
+
+check
+stat
+
+write_verilog -noattr reports/yosys/p5_netlist.v
